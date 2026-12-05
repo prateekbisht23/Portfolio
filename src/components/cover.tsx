@@ -80,6 +80,23 @@ const schematics: Record<string, ReactNode> = {
       ))}
     </>
   ),
+  "video-editing-agent": (
+    <>
+      <text x="24" y="30">footage + brief</text>
+      <text x="232" y="30">typed ops · ffmpeg</text>
+      <text x="420" y="30">evaluator</text>
+      <Box x={24} y={56} w={120} h={30} label="raw footage" />
+      <Box x={24} y={100} w={120} h={30} label="one sentence" />
+      <Line d="M144 71 L208 100" />
+      <Line d="M144 115 L208 108" />
+      <Box x={208} y={84} w={164} h={42} label="plan → ops → render" />
+      <Line d="M372 105 L420 105" />
+      <Box x={420} y={84} w={116} h={42} label="checks · score" />
+      <Line d="M478 126 L478 170" dashed />
+      <Box x={208} y={170} w={328} h={30} label="improve · A/A control · holdout · sign-off" dashed />
+      <Line d="M290 170 L290 126" dashed />
+    </>
+  ),
   cloudpad: (
     <>
       <Box x={24} y={36} w={512} h={30} label="/pad/standup-notes" />

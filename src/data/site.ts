@@ -4,7 +4,7 @@ export const site = {
   tagline: 'I build agentic systems that ship code.',
   description:
     'Software engineer building platforms where AI coding agents turn a requirement into a reviewed pull request, inside isolated sandboxes, on Go and TypeScript backends.',
-  status: 'Building agent sandboxes at Fyscal, Oct 2026',
+  status: 'Building agent platforms at Fyscal, Dec 2026',
   email: 'prateekbisht04@gmail.com',
   github: 'prateekbisht23',
   links: {
@@ -16,7 +16,7 @@ export const site = {
     fyscal: 'https://fyscaltech.com',
     designSystem: 'https://design.bishh.dev',
   },
-  stack: ['Go', 'TypeScript', 'AWS', 'Terraform', 'SQS', 'ClickHouse', 'KVM', 'Claude Code'],
+  stack: ['Go', 'TypeScript', 'Python', 'gRPC', 'AWS', 'Terraform', 'SQS', 'KVM', 'Docker', 'OpenTelemetry', 'Claude Code'],
 }
 
 export const nav = [

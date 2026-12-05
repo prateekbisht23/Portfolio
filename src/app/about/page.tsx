@@ -18,10 +18,11 @@ const principles = [
 ];
 
 const toolkit: [string, string[]][] = [
-  ["AI", ["Claude Code", "Codex", "OpenCode", "Mastra", "AI SDK", "MCP", "Bedrock"]],
+  ["AI", ["Claude Code", "Codex", "OpenCode", "MCP", "LangGraph", "Mastra", "AI SDK", "Bedrock"]],
   ["Languages", ["Go", "TypeScript", "Python"]],
-  ["Backend", ["Bun", "Node.js", "gRPC", "Kong", "Django", "Redis", "PostgreSQL", "ClickHouse"]],
-  ["Infra", ["AWS", "KVM microVMs", "Docker", "Grafana", "OpenTelemetry", "Jaeger"]],
+  ["Backend", ["Bun", "Node.js", "gRPC", "Kong", "FastAPI", "Django", "SQS", "Redis", "PostgreSQL", "pgvector", "ClickHouse"]],
+  ["Frontend", ["React", "Next.js", "Tailwind CSS"]],
+  ["Infra", ["AWS", "Terraform", "KVM microVMs", "Docker", "Grafana", "OpenTelemetry", "Jaeger"]],
 ];
 
 export default function AboutPage() {
@@ -29,7 +30,7 @@ export default function AboutPage() {
     <>
       <PageHeading title="About">
         <p className="lede">
-          I&apos;m a backend engineer in Delhi. I build the platforms AI coding agents run on, and the controls that let a
+          I&apos;m a backend engineer in Noida, relocating to Bengaluru. I build the platforms AI coding agents run on, and the controls that let a
           company trust them with real code.
         </p>
       </PageHeading>
@@ -82,7 +83,7 @@ export default function AboutPage() {
 
       <Section label="Off the clock">
         <p>
-          I send small fixes to the tools I use: Supabase, freeCodeCamp and Airbnb&apos;s style guide so far.{" "}
+          I send small fixes to the tools I use: Supabase, freeCodeCamp, Airbnb&apos;s style guide and Invoicely so far.{" "}
           <TextLink href="/open-source">See the pull requests</TextLink>
         </p>
       </Section>

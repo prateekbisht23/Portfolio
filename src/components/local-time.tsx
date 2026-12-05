@@ -14,13 +14,13 @@ export function LocalTime() {
     return () => clearInterval(id)
   }, [])
 
-  if (!time) return <p className="meta muted">Delhi · IST</p>
+  if (!time) return <p className="meta muted">Noida · IST</p>
 
   const hour = Number(time.slice(0, 2))
   const awake = hour >= 9 && hour < 23
   return (
     <p className="muted">
-      <span className="meta">Delhi · {time} IST</span>
+      <span className="meta">Noida · {time} IST</span>
       <span className="small"> · {awake ? "I'm around, so expect a reply today." : "It's late here. I'll reply in the morning."}</span>
     </p>
   )

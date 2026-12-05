@@ -52,6 +52,32 @@ export const onexo: CaseStudy = {
 
 export const projects: CaseStudy[] = [
   {
+    slug: 'video-editing-agent',
+    title: 'Self-Improving Video Editing Agent',
+    note: 'agent that grades itself',
+    kind: 'agents',
+    lede: 'Raw footage and one sentence in, a captioned vertical short out, graded by an evaluator the editor cannot sway.',
+    body: [
+      'Give it raw footage and a plain-English brief. The LLM never writes FFmpeg commands: it plans the edit and emits typed timeline operations that are validated before they touch anything, and the timeline compiles to one FFmpeg filtergraph. Same timeline, same file, every time.',
+      "A separate evaluator scores the rendered file with technical, timing, caption, audio and style checks, each tied to timestamped evidence. Creator feedback becomes preferences with confidence, scope and an audit trail, confirmed before they stick. When failures pile up, an improvement loop proposes a new agent version and tests it against the current one. It ships only after a no-change control, a holdout set and a person's sign-off.",
+    ],
+    steps: [
+      ['Understand', 'Scenes, word-timed transcripts, loudness and a vision pass, indexed for search.'],
+      ['Edit', 'The LLM plans and emits typed, validated operations. Rejected ones go to a repair loop.'],
+      ['Render', 'The timeline compiles to one deterministic FFmpeg filtergraph.'],
+      ['Evaluate', 'An independent evaluator checks the rendered file and links evidence.'],
+      ['Improve', 'Candidate versions face an A/A control, a holdout set and human approval.'],
+    ],
+    facts: [
+      ['Audio dropouts caught', '8 of 8'],
+      ['Caption-style match', '0% → 100%'],
+      ['Next-action predictor, top-1', '0.80 vs 0.28 LLM'],
+      ['Predictor latency', '~0.1 ms'],
+    ],
+    tags: ['Python', 'LangGraph', 'FastAPI', 'pgvector', 'Redis', 'FFmpeg', 'Next.js'],
+    link: { href: gh('self-improving-video-generation'), label: 'GitHub' },
+  },
+  {
     slug: 'claude-code-microvm',
     title: 'claude-code-microVM',
     note: 'agent sandboxes',
@@ -149,6 +175,7 @@ export const projects: CaseStudy[] = [
 export const caseStudies = [onexo, ...projects]
 
 export const earlier = [
+  { title: 'Random Excuse Generator', note: 'leave and WFH notes for Slack and Gmail', kind: 'web', href: gh('excuse-generator') },
   { title: 'foodScroll', note: 'short-video food discovery', kind: 'web', href: gh('foodScroll') },
   { title: 'url_shortner', note: 'MERN, auth and dashboard', kind: 'web', href: gh('url_shortner') },
   { title: 'vahan_investor_dashboard', note: 'vehicle registrations 2020–25', kind: 'data', href: gh('vahan_investor_dashboard') },
@@ -159,14 +186,14 @@ export const earlier = [
 export const fyscal = {
   role: 'Software engineer',
   company: 'Fyscal Technologies',
-  location: 'Delhi',
+  location: 'Noida',
   period: 'Nov 2025 – now',
   highlights: [
     { title: 'OneXO', detail: 'Multi-tenant platform for running coding agents under company controls', metric: 'agents', href: '/work/onexo' },
-    { title: 'AI editor', detail: 'Every AI change is accepted or rejected, never silently written', metric: '−80% manual edits' },
+    { title: 'LLM gateway', detail: 'Every model call under company control: budgets, routing, fallbacks, audit logs', metric: 'one gateway', href: '/work/onexo' },
     { title: 'Service calls', detail: 'Moved 5+ core services from REST to gRPC', metric: '20 → 2 ms' },
-    { title: 'Financial APIs', detail: '20+ Go endpoints, traced in Grafana and Jaeger', metric: '~8M req / mo' },
-    { title: 'Provider routing', detail: 'Go connectors with weighted split, fallback and volume caps', metric: 'failover' },
+    { title: 'Financial APIs', detail: '30+ Go REST APIs, traced end to end in Grafana, CloudWatch and Jaeger', metric: '~8M req / mo' },
+    { title: 'Provider routing', detail: 'One Go connector framework for notification, AI and data providers: weighted split, fallback, volume caps', metric: 'failover' },
     { title: 'Support automation', detail: 'A Bedrock-backed proof of concept for customer queries', metric: '−25% queries' },
   ] satisfies Highlight[],
 }
