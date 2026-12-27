@@ -74,7 +74,15 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <Section label="Links">
         {study.link ? (
-          <TextLink href={study.link.href}>{study.link.label}</TextLink>
+          <p>
+            <TextLink href={study.link.href}>{study.link.label}</TextLink>
+            {study.source && (
+              <>
+                {" · "}
+                <TextLink href={study.source.href}>{study.source.label}</TextLink>
+              </>
+            )}
+          </p>
         ) : (
           <p className="muted">Internal at Fyscal, so there&apos;s no public link. I&apos;m happy to walk through it.</p>
         )}
