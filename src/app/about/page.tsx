@@ -83,6 +83,10 @@ export default function AboutPage() {
 
       <Section label="Off the clock">
         <p>
+          Lately it&apos;s <TextLink href="/work/headroom">Headroom</TextLink>, a site that mixes songs like a DJ while an
+          illustrated crowd reacts.
+        </p>
+        <p>
           I send small fixes to the tools I use: Supabase, freeCodeCamp, Airbnb&apos;s style guide and Invoicely so far.{" "}
           <TextLink href="/open-source">See the pull requests</TextLink>
         </p>

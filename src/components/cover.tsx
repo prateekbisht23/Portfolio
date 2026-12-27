@@ -59,6 +59,36 @@ const schematics: Record<string, ReactNode> = {
       <Box x={448} y={106} w={88} h={44} label="S3" />
     </>
   ),
+  headroom: (
+    <>
+      <text x="24" y="30">song a</text>
+      <text x="232" y="30">the mix</text>
+      <text x="536" y="30" textAnchor="end">song b</text>
+      {Array.from({ length: 64 }, (_, i) => {
+        const x = 28 + i * 8
+        const h = 8 + 22 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.23))
+        return (
+          <g key={i}>
+            {i < 38 && <Line d={`M${x} ${66 - h / 2} L${x} ${66 + h / 2}`} />}
+            {i > 25 && <Line d={`M${x} ${106 - h / 2} L${x} ${106 + h / 2}`} />}
+          </g>
+        )
+      })}
+      <Box x={232} y={42} w={96} h={88} dashed />
+      <Line d="M280 130 L280 150" dashed />
+      <text x="24" y="154">crowd</text>
+      {Array.from({ length: 17 }, (_, i) => {
+        const x = 40 + i * 30
+        const y = 186 - Math.round(12 * Math.exp(-(((i - 8) / 3) ** 2)))
+        return (
+          <g key={i}>
+            <circle className="stroke" cx={x} cy={y} r="7" />
+            <Line d={`M${x - 11} ${y + 26} Q${x - 11} ${y + 11} ${x} ${y + 11} Q${x + 11} ${y + 11} ${x + 11} ${y + 26}`} />
+          </g>
+        )
+      })}
+    </>
+  ),
   "plan-out": (
     <>
       <text x="24" y="30">split</text>
