@@ -12,6 +12,7 @@ export interface CaseStudy {
   facts?: Pair[]
   controls?: Pair[]
   link?: { href: string; label: string }
+  source?: { href: string; label: string }
 }
 
 export interface Highlight {
@@ -101,6 +102,33 @@ export const projects: CaseStudy[] = [
     ],
     tags: ['Bun', 'TypeScript', 'React', 'KVM', 'AWS EC2', 'S3', 'MCP'],
     link: { href: gh('claude-code-microVM'), label: 'GitHub' },
+  },
+  {
+    slug: 'headroom',
+    title: 'Headroom',
+    note: 'a DJ that listens first',
+    kind: 'web audio',
+    lede: 'An auto-DJ that tries out each mix before you hear it, and an illustrated crowd that reacts to it.',
+    body: [
+      'Press play and Headroom mixes like a DJ: it matches tempo and key, picks where to leave one song and enter the next, and keeps one bassline and one voice in front. It scores a few thousand possible settings on paper, renders the best few as real audio, listens to those and plays the winner.',
+      'The crowd follows the music. It sways through quiet stretches, nods to a groove, goes still before a drop and goes off when it lands, in five venues from an underground club to an underwater party. The app is one HTML file on Canvas and Web Audio, with no build step and no account. Your own files stay in your browser.',
+    ],
+    steps: [
+      ['Analyse', 'Tempo, beat grid, key, energy, vocals and choruses, worked out for each song.'],
+      ['Search', 'A few thousand mix settings are scored for clashing notes, doubled bass and overlapping voices.'],
+      ['Listen', 'The best ones are rendered as real audio and scored again.'],
+      ['Mix', 'The winner plays, and drums that drift are nudged back as it goes.'],
+      ['React', 'Each bar is checked for a beat, and the crowd moves to match.'],
+    ],
+    facts: [
+      ['Songs ready to play', '100'],
+      ['Venues', '5'],
+      ['Build step', 'none, one HTML file'],
+      ['AI models needed', 'none'],
+    ],
+    tags: ['JavaScript', 'Web Audio', 'Canvas', 'Web Workers', 'IndexedDB', 'Audius API'],
+    link: { href: 'https://headroom.bishh.dev', label: 'headroom.bishh.dev' },
+    source: { href: gh('headroom'), label: 'GitHub' },
   },
   {
     slug: 'plan-out',
